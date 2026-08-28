@@ -103,60 +103,41 @@ a { color: inherit; text-decoration: none; }
 
 .hero-art { position: relative; height: 580px; }
 
-/* ---------- HERO · 案例预览层叠卡片 ---------- */
+/* ---------- HERO · 复古档案卡 ---------- */
 .hero-stack { position: absolute; inset: 0; }
 
-/* 斩杀线：贯穿卡组后方的深红警戒线（CASE 01 概念的视觉母题） */
-.stack-killline {
-  position: absolute; left: -8%; top: 46%; width: 116%; height: 1px;
-  background: var(--red); opacity: .38;
-  transform: rotate(-7deg);
-  z-index: 0; pointer-events: none;
+/* 牛皮纸撕边垫底 */
+.stack-mat {
+  position: absolute; inset: 3% -4% 7% -5%;
+  background: linear-gradient(155deg, #C9A97E, #B8946A);
+  clip-path: polygon(2% 6%, 12% 1%, 28% 4%, 45% 0%, 63% 3%, 80% 1%, 94% 5%,
+    99% 14%, 97% 28%, 100% 44%, 98% 60%, 100% 76%, 97% 90%, 88% 98%,
+    72% 95%, 55% 99%, 38% 96%, 20% 100%, 6% 96%, 1% 86%, 3% 70%, 0% 54%, 2% 38%, 0% 22%);
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 24px 26px rgba(56, 44, 34, .38));
 }
-.stack-killline::before,
-.stack-killline::after {
-  content: ""; position: absolute; top: 50%;
-  width: 7px; height: 7px; background: var(--red);
-  transform: translateY(-50%) rotate(45deg);
+/* 纸纹噪点（垫底与卡片共用） */
+.stack-mat::after,
+.stack-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
-.stack-killline::before { left: 9%; }
-.stack-killline::after { right: 3%; }
-.stack-killline em {
-  position: absolute; right: 8%; top: -22px;
-  font-style: normal; font-size: 10px; font-weight: 800;
-  letter-spacing: .28em; color: var(--red);
-  transform: rotate(-7deg); opacity: .8; white-space: nowrap;
-}
-
-/* 战术后斜纹贴片 */
-.stack-hatch {
-  position: absolute; top: -4%; right: -6%; width: 190px; height: 190px;
-  background: repeating-linear-gradient(135deg, rgba(90, 80, 73, .09) 0 1px, transparent 1px 8px);
-  border-radius: 4px;
-  z-index: 0; pointer-events: none;
-}
+.stack-mat::after { border-radius: 0; opacity: .07; }
 
 .stack-card {
   position: absolute; width: 430px;
   display: flex; align-items: center; gap: 22px;
   padding: 20px 26px 20px 24px;
-  background: rgba(255, 255, 255, .55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(80, 60, 40, .08);
+  background: #F7F0E2;
+  border: 1px solid rgba(80, 60, 40, .18);
   border-radius: var(--radius);
-  box-shadow: 0 18px 40px -18px rgba(56, 44, 34, .35);
-  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), box-shadow .5s, opacity .5s;
+  box-shadow: 0 18px 40px -18px rgba(56, 44, 34, .35),
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    inset 0 -14px 24px -18px rgba(80, 60, 40, .28);
+  transition: transform .48s cubic-bezier(.34, 1.56, .64, 1), box-shadow .5s, opacity .48s ease;
 }
-/* 卡片左缘 · HUD 段式条纹（按案例身份色编码） */
-.stack-card::before {
-  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 4px;
-  border-radius: 0 2px 2px 0;
-  background: repeating-linear-gradient(180deg, currentColor 0 7px, transparent 7px 11px);
-}
-.sc-1::before { color: var(--red); }
-.sc-2::before { color: var(--teal); }
-.sc-3::before { color: var(--ink); }
+.stack-card::before { opacity: .05; }
 .stack-card:hover {
   transform: rotate(0deg) translate(-12px, -10px) scale(1.055) !important;
   box-shadow: 0 34px 64px -22px rgba(56, 44, 34, .5);
@@ -166,25 +147,35 @@ a { color: inherit; text-decoration: none; }
 .stack-card img {
   width: 118px; height: 118px; flex: none;
   border-radius: 12px; object-fit: cover;
-  border: 1px solid rgba(80, 60, 40, .08);
+  border: 1px solid rgba(80, 60, 40, .12);
 }
-.stack-card-body { min-width: 0; }
+.stack-card-body { min-width: 0; position: relative; z-index: 1; }
+/* CASE 标签牌 chip */
 .stack-card em {
-  font-style: normal; font-size: 11px; font-weight: 800;
-  letter-spacing: .22em; color: var(--red);
+  display: inline-block; padding: 3px 10px 2px; border-radius: 4px;
+  font-style: normal; font-size: 10.5px; font-weight: 800;
+  letter-spacing: .18em; color: #F7F0E2; background: var(--red);
 }
-.sc-2 em { color: var(--teal); }
-.sc-3 em { color: var(--ink); }
-.stack-card h4 { font-size: 19px; font-weight: 800; margin-top: 4px; letter-spacing: .02em; }
+.sc-2 em { background: var(--teal); }
+.sc-3 em { background: var(--ink); }
+.stack-card h4 { font-size: 19px; font-weight: 800; margin-top: 8px; letter-spacing: .02em; }
 .stack-card span {
   display: block; margin-top: 8px;
   font-size: 12.5px; color: var(--ink-soft); letter-spacing: .04em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-/* 层叠：CASE 03 在最后方，CASE 01 在最前，纵向压叠约 1/3 */
-.sc-3 { top: 10%;  right: 9%;  transform: rotate(6deg);    z-index: 1; opacity: .86; }
-.sc-2 { top: 36%;  right: 19%; transform: rotate(-3deg);   z-index: 2; opacity: .93; }
-.sc-1 { top: 60%;  right: 3%;  transform: rotate(1.5deg);  z-index: 3; }
+/* 档案编号小签 */
+.stack-no {
+  position: absolute; right: 14px; bottom: 10px; z-index: 1;
+  font-style: normal; font-family: var(--serif);
+  font-size: 11px; letter-spacing: .12em; color: var(--ink-soft); opacity: .75;
+  border: 1px solid rgba(90, 80, 73, .4); border-radius: 3px;
+  padding: 1px 8px; background: rgba(255, 255, 255, .4);
+}
+/* 层叠定位（位置不变；transform/opacity 由 Task 4 的动效规则接管） */
+.sc-3 { top: 10%; right: 9%;  z-index: 1; }
+.sc-2 { top: 36%; right: 19%; z-index: 2; }
+.sc-1 { top: 60%; right: 3%;  z-index: 3; }
 
 /* ---------- SECTION 公共 ---------- */
 .section { max-width: 1240px; margin: 0 auto; padding: 96px 28px; }
