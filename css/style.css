@@ -461,10 +461,10 @@ a.contact-card:hover { transform: translateY(-5px); box-shadow: 0 24px 46px -20p
   .hero-inner { grid-template-columns: 1fr; gap: 48px; }
   .hero-art { max-width: 640px; height: 560px; }
   .stack-card { width: min(94vw, 420px); }
-  .stack-hatch { right: 0; width: 150px; height: 150px; }
   .sc-3 { top: 6%;  right: 2%; }
   .sc-2 { top: 34%; right: 14%; }
   .sc-1 { top: 58%; right: 0; }
+  .prop-tape { width: 74px; height: 22px; right: -20px; }
   .about-grid { grid-template-columns: .55fr 1fr; }
   .about-timeline { grid-column: 1 / -1; }
   .case { grid-template-columns: 1fr; }
@@ -479,11 +479,13 @@ a.contact-card:hover { transform: translateY(-5px); box-shadow: 0 24px 46px -20p
   .stack-card img { width: 88px; height: 88px; border-radius: 10px; }
   .stack-card h4 { font-size: 16.5px; }
   .stack-card:hover { transform: rotate(0deg) translate(-6px, -8px) scale(1.05) !important; }
-  .stack-killline em { display: none; }
-  .stack-hatch { width: 110px; height: 110px; top: -2%; }
   .sc-3 { top: 2%;  right: 0; }
   .sc-2 { top: 33%; right: 9%; }
   .sc-1 { top: 56%; right: 0; }
+  .prop-clip { top: -14px; left: 26px; transform: rotate(-6deg) scale(.78); }
+  .prop-tape { width: 64px; height: 18px; right: -16px; top: -10px; }
+  .prop-pin { top: -6px; left: 18px; transform: scale(.78); }
+  .stack-no { font-size: 10px; padding: 1px 6px; right: 10px; bottom: 8px; }
   .hero-stats { gap: 26px; }
   .section { padding: 64px 20px; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 30px; }
