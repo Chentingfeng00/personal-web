@@ -109,12 +109,27 @@ a { color: inherit; text-decoration: none; }
 /* 牛皮纸撕边垫底 */
 .stack-mat {
   position: absolute; inset: 3% -4% 7% -5%;
-  background: linear-gradient(155deg, #C9A97E, #B8946A);
-  clip-path: polygon(2% 6%, 12% 1%, 28% 4%, 45% 0%, 63% 3%, 80% 1%, 94% 5%,
-    99% 14%, 97% 28%, 100% 44%, 98% 60%, 100% 76%, 97% 90%, 88% 98%,
-    72% 95%, 55% 99%, 38% 96%, 20% 100%, 6% 96%, 1% 86%, 3% 70%, 0% 54%, 2% 38%, 0% 22%);
+  /* 牛皮纸斑驳底色：受光面提亮 + 斜向纸光 + 暗角沉色 + 多段纤维色渐变 */
+  background:
+    radial-gradient(120% 90% at 18% 10%, rgba(255, 244, 222, .38), transparent 55%),
+    radial-gradient(60% 38% at 32% 24%, rgba(255, 248, 230, .22), transparent 70%),
+    radial-gradient(95% 85% at 84% 82%, rgba(112, 82, 50, .38), transparent 62%),
+    radial-gradient(50% 40% at 88% 16%, rgba(120, 89, 56, .22), transparent 65%),
+    linear-gradient(155deg, #D2B183, #C9A97E 34%, #BC9870 68%, #AC8760);
+  clip-path: polygon(0.5% 2.2%, 7.2% 1.4%, 13.7% 3.6%, 20.9% 4.1%, 28.0% 4.0%, 34.9% 1.7%, 43.5% 2.3%, 48.9% 2.1%, 56.9% 1.9%, 65.4% 2.3%, 72.7% 1.0%, 79.2% 2.3%, 84.7% 6.0%, 91.5% 1.5%, 98.9% 1.6%, 98.7% 8.2%, 95.5% 13.9%, 99.2% 20.8%, 99.2% 28.3%, 97.9% 35.2%, 95.4% 43.4%, 95.6% 50.0%, 94.7% 56.5%, 96.5% 64.2%, 99.3% 72.5%, 94.0% 78.9%, 99.5% 86.1%, 97.4% 93.1%, 98.2% 99.2%, 92.9% 99.4%, 86.1% 95.5%, 79.3% 99.2%, 71.5% 98.9%, 64.9% 97.4%, 57.7% 98.9%, 49.8% 93.9%, 41.9% 98.5%, 35.8% 94.2%, 28.2% 98.8%, 21.3% 97.6%, 13.2% 98.0%, 6.9% 99.4%, -0.5% 98.7%, 1.3% 92.2%, 2.7% 87.0%, 0.9% 78.7%, 2.1% 72.5%, 5.8% 64.6%, 1.0% 58.1%, 4.0% 50.3%, 4.8% 43.0%, 1.8% 36.5%, 5.0% 29.8%, 1.0% 20.9%, 1.8% 13.2%, 3.3% 7.2%, 1.6% -0.1%);
   transform: rotate(-2deg);
-  filter: drop-shadow(0 24px 26px rgba(56, 44, 34, .38));
+  /* 实色偏移影 = 垫底下压着的第二张牛皮纸边 + 大范围柔和落影 */
+  filter: drop-shadow(0 5px 0 rgba(146, 112, 72, .9))
+    drop-shadow(0 26px 28px rgba(56, 44, 34, .4));
+}
+/* 粗颗粒浆斑（大尺度纸浆纹理，叠加变暗） */
+.stack-mat::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 1'/%3E%3CfeFuncG type='table' tableValues='0 1'/%3E%3CfeFuncB type='table' tableValues='0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+  opacity: .38;
+  pointer-events: none;
 }
 /* 纸纹噪点（垫底与卡片共用） */
 .stack-mat::after,
@@ -123,7 +138,7 @@ a { color: inherit; text-decoration: none; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
-.stack-mat::after { border-radius: 0; opacity: .07; }
+.stack-mat::after { border-radius: 0; opacity: .1; }
 
 .stack-card {
   position: absolute; width: 430px;
