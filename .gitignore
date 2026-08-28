@@ -1,0 +1,6 @@
+# 头脑风暴临时会话文件
+.superpowers/
+
+# 系统文件
+Thumbs.db
+.DS_Store
