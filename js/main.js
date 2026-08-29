@@ -84,6 +84,10 @@
     entries.forEach(function (en) {
       if (en.isIntersecting) {
         var img = en.target;
+        // 部署切换瞬间资源可能短暂 404：失败后自动重试一次
+        img.addEventListener('error', function () {
+          setTimeout(function () { img.src = img.getAttribute('data-src'); }, 1200);
+        }, { once: true });
         img.src = img.getAttribute('data-src');
         thumbObserver.unobserve(img);
       }
