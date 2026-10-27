@@ -531,3 +531,9 @@ a.contact-card:hover { transform: translateY(-5px); box-shadow: 0 24px 46px -20p
   .hero-art .stack-card { opacity: var(--opa, 1); transform: rotate(var(--rot, 0deg)); transition: none; }
   .hero-art.is-in .stack-card { animation: none; }
 }
+
+/* New portfolio: retain complete artwork and its native proportions. */
+.case-cover img { object-fit: contain; height: auto; aspect-ratio: 1672 / 941; }
+.case-cover { display: flex; align-items: center; background: #efe8dd; }
+.sub-card img { height: auto; }
+.optimization-tags { font-size: 11px !important; color: var(--red) !important; font-weight: 700; }

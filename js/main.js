@@ -2,36 +2,35 @@
 (function () {
   'use strict';
 
-  var TOTAL = 27;
+  var TOTAL = 26;
   var PAGE_TITLES = [
-    '封面 · 游戏 UX 设计作品集',
-    '关于我 · ABOUT ME',
-    '案例一 · 斩杀线预警系统',
-    '项目背景 · BACKGROUND',
-    '问题分析 · PROBLEM ANALYSIS',
-    '设计目标 · DESIGN GOALS',
-    '设计推导 · DESIGN EVOLUTION',
-    '最终设计 · FINAL DESIGN',
-    '设计价值 · DESIGN VALUE',
-    '案例二 · 省电模式体验优化',
-    '项目概述 · REQUIREMENT',
-    '方案调研 · RESEARCH',
-    '重新定义 · PROBLEM DEFINITION',
-    '设计推导 · DESIGN EXPLORATION',
-    '最终方案 · FINAL SOLUTION',
-    '设计价值 · DESIGN VALUE',
-    '案例三 · 设计优化实践合集',
-    '棋手积分功能设计 · 概述',
-    '棋手积分功能设计 · 详情与状态',
-    '放风筝活动 · 概述与职责',
-    '放风筝活动 · 问题 1 操作引导',
-    '放风筝活动 · 问题 2 障碍与风向',
-    '放风筝活动 · 问题 3 碰撞反馈',
-    '麻将交互 · 职责与工作流',
-    '麻将交互 · 状态与流程梳理',
-    '麻将交互 · 原型与文档',
-    '致谢 · THANK YOU'
-  ];
+    "封面 · 游戏 UX 设计作品集",
+    "关于我 · ABOUT ME",
+    "目录 · 六个设计项目",
+    "棋手积分系统 · 概述",
+    "棋手积分 · 对局结算反馈",
+    "棋手积分 · 评分构成与上限",
+    "棋手积分 · 榜单聚合",
+    "棋手积分 · 排名与成长规则",
+    "端午风筝活动 · 体验概述",
+    "端午风筝 · 活动进度与入口",
+    "端午风筝 · 操作与通关目标",
+    "端午风筝 · 风向与障碍预警",
+    "端午风筝 · 碰撞与耐久反馈",
+    "川麻适配 · 棋手陪伴交互",
+    "棋手陪伴 · 玩家与棋手归属",
+    "棋手陪伴 · 回合激活与选牌",
+    "棋手陪伴 · 出牌同步回应",
+    "棋手陪伴 · 关键牌局事件",
+    "棋手陪伴 · 胡牌结算演出",
+    "淘汰风险预警 · 问题与思路",
+    "淘汰风险预警 · 优化方案",
+    "省电模式 · 问题与思路",
+    "省电模式 · 邀请外显与响应",
+    "选秀推荐 · 问题与思路",
+    "选秀推荐 · 切换与装备标记",
+    "致谢"
+];
 
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
@@ -101,7 +100,7 @@
       a.setAttribute('data-n', pad(n));
       a.title = PAGE_TITLES[n - 1];
       var img = document.createElement('img');
-      img.setAttribute('data-src', 'assets/thumbs/page' + pad(n) + '.webp');
+      img.setAttribute('data-src', 'assets/thumbs/page' + pad(n) + '.webp?v=20261027');
       img.alt = '缩略图 ' + n;
       img.width = 480; img.height = 270;
       a.appendChild(img);
@@ -115,7 +114,7 @@
   }
 
   function render() {
-    vImg.src = 'assets/pages/page' + pad(current) + '.webp';
+    vImg.src = 'assets/pages/page' + pad(current) + '.webp?v=20261027';
     vImg.alt = '作品集第 ' + current + ' 页 · ' + PAGE_TITLES[current - 1];
     vNum.value = current;
     vCap.textContent = PAGE_TITLES[current - 1];

@@ -4,3 +4,7 @@
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# Local-only builds, diagnostics, and browser profiles
+build/
+test*.html
